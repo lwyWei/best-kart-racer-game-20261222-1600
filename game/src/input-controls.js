@@ -13,6 +13,7 @@ export function makeInput(canvas, hooks) {
     if (k === 'r') hooks.onRestart();
     if (k === '1' || k === '2') hooks.onPickTrack(Number(k) - 1);
     if (k === 'm') hooks.onMute();
+    if (k === 'p') hooks.onPause();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
   canvas.addEventListener('pointerdown', (e) => {

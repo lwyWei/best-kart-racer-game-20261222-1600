@@ -31,9 +31,9 @@ export function stageShot(race, name, rankKarts) {
   if (name === 'race') {
     race.state = 'racing';
     const spots = [
-      [0.302, -18, 1.302, 342], [0.314, 34, 1.314, 330], [0.309, -52, 1.309, 322],
-      [0.296, 44, 1.296, 318], [0.291, -40, 1.291, 310], [0.318, -8, 1.318, 336],
-      [0.286, 8, 1.286, 302], [0.281, -30, 1.281, 296],
+      [0.302, -18, 1.302, 342], [0.317, 34, 1.317, 330], [0.311, -52, 1.311, 322],
+      [0.293, 44, 1.293, 318], [0.287, -40, 1.287, 310], [0.323, -8, 1.323, 336],
+      [0.281, 8, 1.281, 302], [0.274, -30, 1.274, 296],
     ];
     race.karts.forEach((kart, i) => placeKart(race, kart, ...spots[i]));
     race.player.item = 'boost';
@@ -46,7 +46,11 @@ export function stageShot(race, name, rankKarts) {
         color: i % 2 ? 'rgba(255,120,20,.9)' : 'rgba(255,210,63,.9)',
       });
     }
-    race.banner = 'LAP 2 OF 3!';
+    race.player.drifting = 1;
+    race.player.driftCharge = 0.85;
+    race.player.angle += 0.38;
+    race.bestLap = 21.4;
+    race.banner = 'LAP 2 OF 3 — DRIFT BOOST CHARGED!';
     race.bannerTime = 3;
   }
   if (name === 'item') {

@@ -26,7 +26,7 @@ const race = {
   state: 'title', time: 0, countdown: 0, banner: '', bannerTime: 0,
   track: null, karts: [], player: null, peels: [], particles: [],
   standings: [], finishOrder: [], stormFlash: 0, shortcutFrac: 0.36,
-  camera: { x: 0, y: 0, zoom: 0.8 }, wrongWay: 0, finishDelay: 0,
+  camera: { x: 0, y: 0, zoom: 0.8 }, wrongWay: 0, finishDelay: 0, bestLap: 0, lapStart: 0, paused: false,
 };
 
 function resetRace(toTitle) {
@@ -48,6 +48,9 @@ function resetRace(toTitle) {
   race.stormFlash = 0;
   race.wrongWay = 0;
   race.finishDelay = 0;
+  race.bestLap = 0;
+  race.lapStart = 0;
+  race.paused = false;
   const sc = trackProgress(race.track, race.track.shortcut.a.x, race.track.shortcut.a.y, race.track.shortcut.a.index);
   race.shortcutFrac = sc.frac;
   race.standings = rankKarts(race);
@@ -86,7 +89,8 @@ const input = makeInput(canvas, {
   onPickTrack(i) {
     if (race.state === 'title' && i !== trackIndex) { trackIndex = i; resetRace(true); }
   },
-  onMute() { muted = !muted; },
+  onMute() { muted = !muted; showBanner(muted ? 'SOUND OFF' : 'SOUND ON', 1.2); },
+  onPause() { if (race.state === 'racing') { race.paused = !race.paused; showBanner(race.paused ? 'PAUSED — P TO RESUME' : 'GO!', 1.6); } },
   onPointer(x) {
     sfx.initSound();
     if (race.state === 'title') {
@@ -107,6 +111,7 @@ function startCountdown() {
 
 let lastCountdownBeep = 4;
 function update(dt) {
+  if (race.paused) { race.bannerTime = Math.max(0, race.bannerTime - dt); return; }
   race.bannerTime = Math.max(0, race.bannerTime - dt);
   race.stormFlash = Math.max(0, race.stormFlash - dt);
   for (const row of race.track.itemBoxRows) {
@@ -162,6 +167,9 @@ function update(dt) {
     const after = trackProgress(race.track, kart.x, kart.y, kart.hint);
     const event = updateLapCounter(race, kart, after);
     if (kart.isPlayer && event === 'new-lap') {
+      const lapTime = race.time - race.lapStart;
+      if (lapTime > 5 && (!race.bestLap || lapTime < race.bestLap)) race.bestLap = lapTime;
+      race.lapStart = race.time;
       sfx.soundLap();
       showBanner(kart.lap >= TOTAL_LAPS ? 'FINAL LAP!' : `LAP ${kart.lap} OF ${TOTAL_LAPS}`);
     }

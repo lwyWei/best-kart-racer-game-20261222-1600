@@ -35,9 +35,10 @@ export function drawHud(ctx, race, w, h) {
   bigText(ctx, `LAP ${p.lap}/${TOTAL_LAPS}`, 40, 56, 52, '#ffd23f');
   bigText(ctx, `${placeLabel(p.place)} of 8`, 40, 108, 34, '#ffffff');
   // Race timer and track name, top-centre.
-  panel(ctx, w / 2 - 150, 16, 300, 74);
-  bigText(ctx, formatRaceTime(race.time), w / 2, 44, 38, '#ffffff', 'center');
-  bigText(ctx, race.track.def.name.toUpperCase(), w / 2, 76, 19, '#9fd8ff', 'center');
+  panel(ctx, w / 2 - 150, 16, 300, 96);
+  bigText(ctx, formatRaceTime(race.time), w / 2, 42, 38, '#ffffff', 'center');
+  bigText(ctx, race.track.def.name.toUpperCase(), w / 2, 72, 19, '#9fd8ff', 'center');
+  if (race.bestLap) bigText(ctx, `BEST LAP ${formatRaceTime(race.bestLap)}`, w / 2, 96, 18, '#ffd23f', 'center');
   drawMinimap(ctx, race, w - 252, 16, 234, 176);
   drawItemSlot(ctx, race, 18, h - 150);
   drawSpeedometer(ctx, race, w - 196, h - 196);

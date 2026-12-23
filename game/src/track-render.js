@@ -81,6 +81,9 @@ export function drawTrack(ctx, track, race, view) {
 
   drawStartingGrid(ctx, track);
   drawFinishLine(ctx, track);
+  drawStartGantry(ctx, track);
+  drawTireStacks(ctx, track);
+  drawCloudShadows(ctx, race.time, view);
   for (const pad of track.boostPads) drawBoostPad(ctx, pad, race.time);
   for (const row of track.itemBoxRows) for (const box of row) drawItemBox(ctx, box, race.time);
   for (const peel of race.peels) drawBananaPeel(ctx, peel);
@@ -264,5 +267,75 @@ function drawTree(ctx, tree) {
   }
   ctx.fillStyle = 'rgba(255,255,255,.22)';
   ctx.beginPath(); ctx.arc(-tree.r * 0.3, -tree.r * 0.62, tree.r * 0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+
+// Checkered start gantry arching over the finish line with the race name.
+export function drawStartGantry(ctx, track) {
+  const f = track.finishLine;
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(f.angle);
+  for (const side of [-1, 1]) {
+    ctx.fillStyle = '#26324d';
+    ctx.fillRect(-10, side * (TRACK_WIDTH / 2 + 34) - 10, 20, 20);
+    ctx.fillStyle = '#ffd23f';
+    ctx.fillRect(-10, side * (TRACK_WIDTH / 2 + 34) - 10, 20, 6);
+  }
+  ctx.fillStyle = 'rgba(24,32,58,.92)';
+  ctx.strokeStyle = '#ffd23f';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(-38, -TRACK_WIDTH / 2 - 44, 76, TRACK_WIDTH + 88, 14);
+  ctx.fill(); ctx.stroke();
+  for (let i = 0; i < 16; i++) {
+    for (let j = 0; j < 2; j++) {
+      ctx.fillStyle = (i + j) % 2 === 0 ? '#111' : '#fff';
+      ctx.fillRect(-38 + j * 12, -TRACK_WIDTH / 2 - 44 + i * ((TRACK_WIDTH + 88) / 16), 12, (TRACK_WIDTH + 88) / 16);
+      ctx.fillRect(26 - j * 12, -TRACK_WIDTH / 2 - 44 + i * ((TRACK_WIDTH + 88) / 16), 12, (TRACK_WIDTH + 88) / 16);
+    }
+  }
+  ctx.save();
+  ctx.rotate(Math.PI / 2);
+  ctx.fillStyle = '#ffd23f';
+  ctx.font = '900 31px Trebuchet MS, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('SUNSET KART GP', 0, 1);
+  ctx.restore();
+  ctx.restore();
+}
+
+// Red-and-white tire stacks guarding the corner apexes.
+export function drawTireStacks(ctx, track) {
+  for (let i = 0; i < 12; i++) {
+    const spot = track.at(i / 12 + 0.03, (i % 2 === 0 ? 1 : -1) * (TRACK_WIDTH / 2 + 34));
+    for (let t = 0; t < 3; t++) {
+      ctx.save();
+      ctx.translate(spot.x + (t - 1) * 17, spot.y + (t % 2) * 8);
+      ctx.fillStyle = t === 1 ? '#f4f4f4' : '#d63a2f';
+      ctx.strokeStyle = 'rgba(0,0,0,.4)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#26324d';
+      ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+// Slow cloud shadows drifting over the circuit.
+export function drawCloudShadows(ctx, time, view) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(20,40,30,.13)';
+  for (let i = 0; i < 5; i++) {
+    const x = view.x + ((i * 613 + time * 26) % (view.w + 700)) - 350;
+    const y = view.y + ((i * 389) % Math.max(1, view.h));
+    ctx.beginPath();
+    ctx.ellipse(x, y, 240, 86, 0.4, 0, Math.PI * 2);
+    ctx.ellipse(x + 150, y + 34, 170, 64, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.restore();
 }

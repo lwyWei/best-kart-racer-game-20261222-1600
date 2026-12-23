@@ -78,6 +78,19 @@ export function drawKart(ctx, kart, time, particles) {
   ctx.beginPath(); ctx.ellipse(1, 0, 7, 9, 0, -Math.PI / 2, Math.PI / 2); ctx.fill();
   ctx.fillStyle = kart.color.body;
   ctx.fillRect(-18, -3.5, 20, 7);
+  // Twin exhaust pipes.
+  ctx.fillStyle = '#9aa5b8';
+  ctx.fillRect(-42, -13, 12, 7);
+  ctx.fillRect(-42, 6, 12, 7);
+  ctx.fillStyle = '#3a4358';
+  ctx.fillRect(-44, -12, 4, 5);
+  ctx.fillRect(-44, 7, 4, 5);
+  // Driver arms reaching to the wheel.
+  ctx.strokeStyle = kart.color.body;
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-4, -11); ctx.lineTo(10, -6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-4, 11); ctx.lineTo(10, 6); ctx.stroke();
   // Steering wheel.
   ctx.strokeStyle = '#191c22';
   ctx.lineWidth = 4;
@@ -117,15 +130,15 @@ export function drawKart(ctx, kart, time, particles) {
     ctx.fillStyle = '#ffd23f';
     ctx.strokeStyle = '#26324d'; ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(kart.x - 15, kart.y - 74 + bob);
-    ctx.lineTo(kart.x + 15, kart.y - 74 + bob);
-    ctx.lineTo(kart.x, kart.y - 50 + bob);
+    ctx.moveTo(kart.x - 15, kart.y - 66 + bob);
+    ctx.lineTo(kart.x + 15, kart.y - 66 + bob);
+    ctx.lineTo(kart.x, kart.y - 44 + bob);
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.font = '900 21px Trebuchet MS, sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = 'rgba(20,28,48,.85)'; ctx.lineWidth = 5;
-    ctx.strokeText('YOU', kart.x, kart.y - 84 + bob);
-    ctx.fillText('YOU', kart.x, kart.y - 84 + bob);
+    ctx.strokeText('YOU', kart.x, kart.y - 76 + bob);
+    ctx.fillText('YOU', kart.x, kart.y - 76 + bob);
   } else {
     ctx.font = '800 17px Trebuchet MS, sans-serif';
     ctx.fillStyle = '#ffffff';
