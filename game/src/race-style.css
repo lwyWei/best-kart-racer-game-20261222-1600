@@ -1,0 +1,6 @@
+/* Sunset Kart Grand Prix page frame: the canvas holds the track, karts, items, lap counter and finish. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #17233f; font-family: "Trebuchet MS", Verdana, sans-serif; }
+#kart-racer-stage { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: radial-gradient(circle at 50% 18%, #2c4a7c 0%, #17233f 62%); }
+#kart-track-canvas { width: min(1280px, 98vw); height: auto; border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 4px #ffd23f; background: #57a64b; cursor: pointer; }
+#controls-help { margin: 0; color: #ffe9a8; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-align: center; }
