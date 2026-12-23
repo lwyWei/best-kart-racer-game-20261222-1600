@@ -26,7 +26,7 @@ const race = {
   state: 'title', time: 0, countdown: 0, banner: '', bannerTime: 0,
   track: null, karts: [], player: null, peels: [], particles: [],
   standings: [], finishOrder: [], stormFlash: 0, shortcutFrac: 0.36,
-  camera: { x: 0, y: 0, zoom: 0.8 }, wrongWay: 0, finishDelay: 0, bestLap: 0, lapStart: 0, paused: false,
+  camera: { x: 0, y: 0, zoom: 0.8 }, wrongWay: 0, finishDelay: 0, bestLap: 0, lapStart: 0, paused: false, difficulty: 'Pro',
 };
 
 function resetRace(toTitle) {
@@ -81,6 +81,7 @@ const input = makeInput(canvas, {
         if (item === 'shield') sfx.soundShield();
         if (item === 'storm') { sfx.soundStorm(); showBanner('STORM SLOW — RIVALS SLOWED!'); }
         if (item === 'banana') showBanner('BANANA PEEL DROPPED!');
+        if (item === 'oil') showBanner('OIL SLICK DROPPED!');
       });
     }
   },
@@ -90,6 +91,7 @@ const input = makeInput(canvas, {
     if (race.state === 'title' && i !== trackIndex) { trackIndex = i; resetRace(true); }
   },
   onMute() { muted = !muted; showBanner(muted ? 'SOUND OFF' : 'SOUND ON', 1.2); },
+  onDifficulty() { if (race.state === 'title') race.difficulty = race.difficulty === 'Pro' ? 'Rookie' : 'Pro'; },
   onPause() { if (race.state === 'racing') { race.paused = !race.paused; showBanner(race.paused ? 'PAUSED — P TO RESUME' : 'GO!', 1.6); } },
   onPointer(x) {
     sfx.initSound();
@@ -158,6 +160,7 @@ function update(dt) {
       driveKart(kart, controls, dt, surface);
     } else {
       const ai = aiControls(kart, race.track, race, dt);
+      if (race.difficulty === 'Rookie') ai.pace *= 0.92;
       driveKart(kart, ai, dt, surface);
       if (kart.item && kart.aiItemTimer <= 0) {
         useItem(race, kart, () => {});

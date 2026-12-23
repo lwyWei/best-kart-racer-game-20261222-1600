@@ -67,7 +67,9 @@ export function stageShot(race, name, rankKarts) {
     race.karts[2].spin = 0.9;
     const peelSpot = race.track.at(0.533, 40);
     race.peels.push({ x: peelSpot.x, y: peelSpot.y, owner: 0, age: 2 });
-    race.banner = 'PICKED UP STORM SLOW!';
+    const oilSpot = race.track.at(0.582, 6);
+    race.peels.push({ x: oilSpot.x, y: oilSpot.y, owner: 5, age: 2, kind: 'oil' });
+    race.banner = 'PICKED UP STORM SLOW — OIL SLICK AHEAD!';
     race.bannerTime = 3;
   }
   if (name === 'finish') {

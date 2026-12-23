@@ -1,17 +1,19 @@
 // item-boxes.js — glowing item boxes you pick up by driving through them, and
-// the four usable items: Turbo Boost, Bubble Shield, Banana Peel, Storm Slow.
+// the five usable items: Turbo Boost, Bubble Shield, Banana Peel, Storm Slow,
+// Oil Slick.
 
 export const ITEMS = {
   boost: { label: 'TURBO BOOST', icon: '»', color: '#ff8a1e' },
   shield: { label: 'BUBBLE SHIELD', icon: '◎', color: '#35c4ff' },
   banana: { label: 'BANANA PEEL', icon: '◠', color: '#ffd23f' },
   storm: { label: 'STORM SLOW', icon: 'ϟ', color: '#b78bff' },
+  oil: { label: 'OIL SLICK', icon: '●', color: '#3a4358' },
 };
 
 // Comeback weighting: karts further back draw stronger items more often.
 export function rollItem(place) {
   const r = Math.random();
-  if (place <= 2) return r < 0.45 ? 'banana' : r < 0.8 ? 'shield' : 'boost';
+  if (place <= 2) return r < 0.35 ? 'banana' : r < 0.6 ? 'oil' : r < 0.85 ? 'shield' : 'boost';
   if (place <= 5) return r < 0.4 ? 'boost' : r < 0.65 ? 'shield' : r < 0.88 ? 'banana' : 'storm';
   return r < 0.45 ? 'boost' : r < 0.7 ? 'storm' : r < 0.88 ? 'shield' : 'banana';
 }
@@ -35,11 +37,11 @@ export function useItem(race, kart, onUse) {
   kart.item = null;
   if (item === 'boost') kart.boost = Math.max(kart.boost, 1.5);
   if (item === 'shield') kart.shield = 9;
-  if (item === 'banana') {
+  if (item === 'banana' || item === 'oil') {
     race.peels.push({
       x: kart.x - Math.cos(kart.angle) * 52,
       y: kart.y - Math.sin(kart.angle) * 52,
-      owner: kart.index, age: 0,
+      owner: kart.index, age: 0, kind: item,
     });
   }
   if (item === 'storm') {
@@ -60,7 +62,7 @@ export function checkBananaPeels(race, onSpin) {
     if (peel.age > 45) { race.peels.splice(i, 1); continue; }
     for (const kart of race.karts) {
       if (peel.age < 0.8 && kart.index === peel.owner) continue;
-      if (Math.hypot(peel.x - kart.x, peel.y - kart.y) < 34) {
+      if (Math.hypot(peel.x - kart.x, peel.y - kart.y) < (peel.kind === 'oil' ? 46 : 34)) {
         race.peels.splice(i, 1);
         if (kart.shield > 0) { kart.shield = 0; onSpin(kart, true); }
         else { kart.spin = 1.15; onSpin(kart, false); }

@@ -183,7 +183,7 @@ export function drawTitleScreen(ctx, race, w, h) {
   bigText(ctx, 'GRAND PRIX', w / 2, 190, 72, '#ffffff', 'center');
   bigText(ctx, '8 karts · 3 laps · items, drifts and a dirt shortcut', w / 2, 248, 30, '#cfe3ff', 'center');
   panel(ctx, w / 2 - 330, h - 238, 660, 196, 'rgba(18,26,46,.9)');
-  bigText(ctx, `Track: ${race.track.def.name}  (press 1 / 2 or click)`, w / 2, h - 196, 28, '#ffffff', 'center');
+  bigText(ctx, `Track: ${race.track.def.name} (1/2) · Rivals: ${race.difficulty} (F)`, w / 2, h - 196, 28, '#ffffff', 'center');
   bigText(ctx, 'W A S D drive · Shift drift · Space use item', w / 2, h - 152, 26, '#9fd8ff', 'center');
   bigText(ctx, 'Pick up ? item boxes — boost, shield, banana, storm', w / 2, h - 114, 26, '#9fd8ff', 'center');
   const pulse = 30 + Math.sin(race.time * 5) * 3;

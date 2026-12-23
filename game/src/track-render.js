@@ -83,10 +83,11 @@ export function drawTrack(ctx, track, race, view) {
   drawFinishLine(ctx, track);
   drawStartGantry(ctx, track);
   drawTireStacks(ctx, track);
+  drawBuntingFlags(ctx, track);
   drawCloudShadows(ctx, race.time, view);
   for (const pad of track.boostPads) drawBoostPad(ctx, pad, race.time);
   for (const row of track.itemBoxRows) for (const box of row) drawItemBox(ctx, box, race.time);
-  for (const peel of race.peels) drawBananaPeel(ctx, peel);
+  for (const peel of race.peels) { if (peel.kind === 'oil') drawOilSlick(ctx, peel); else drawBananaPeel(ctx, peel); }
   for (const stand of track.grandstands) drawGrandstand(ctx, stand);
   for (const tree of track.trees) {
     if (tree.x > view.x - 80 && tree.x < view.x + view.w + 80 && tree.y > view.y - 80 && tree.y < view.y + view.h + 80) {
@@ -338,4 +339,49 @@ export function drawCloudShadows(ctx, time, view) {
     ctx.fill();
   }
   ctx.restore();
+}
+
+
+// Dark oil slick hazard dropped by the Oil Slick item.
+export function drawOilSlick(ctx, slick) {
+  ctx.save();
+  ctx.translate(slick.x, slick.y);
+  ctx.fillStyle = 'rgba(18,20,30,.88)';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 46, 30, 0.5, 0, Math.PI * 2);
+  ctx.ellipse(26, 12, 30, 20, 0.2, 0, Math.PI * 2);
+  ctx.ellipse(-28, 10, 26, 17, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(140,190,255,.5)';
+  ctx.beginPath(); ctx.ellipse(-12, -8, 20, 8, 0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+// Festive bunting strung across the track at the grandstands.
+export function drawBuntingFlags(ctx, track) {
+  const colors = ['#ff5f5f', '#ffd23f', '#35c4ff', '#7be495', '#ff9de2'];
+  for (const frac of [0.02, 0.28, 0.52, 0.78]) {
+    const a = track.at(frac, -TRACK_WIDTH / 2 - 30);
+    const b = track.at(frac, TRACK_WIDTH / 2 + 30);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + 26, b.x, b.y);
+    ctx.stroke();
+    for (let i = 0; i < 11; i++) {
+      const t = (i + 0.5) / 11;
+      const x = a.x + (b.x - a.x) * t;
+      const y = a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * 24;
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.beginPath();
+      ctx.moveTo(x - 11, y);
+      ctx.lineTo(x + 11, y);
+      ctx.lineTo(x, y + 26);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
 }
